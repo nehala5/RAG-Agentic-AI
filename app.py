@@ -2,7 +2,7 @@ import os
 import sys
 from ingest import Ingestor
 from retriever import Retriever
-from gemini_llm import GeminiLLM
+from groq_llm import GroqLLM
 
 def main():
     print("--- Welcome to the AI Digital Twin RAG System ---")
@@ -19,10 +19,10 @@ def main():
     # 2. Initialize Components
     try:
         retriever = Retriever()
-        llm = GeminiLLM()
+        llm = GroqLLM()
     except Exception as e:
         print(f"Error initializing system: {e}")
-        print("Please ensure you have set the GOOGLE_API_KEY environment variable.")
+        print("Please ensure you have set the GROQ_API_KEY environment variable.")
         sys.exit(1)
     
     print("\nSystem Ready! Type your query below (or 'exit' to quit).")
@@ -43,7 +43,7 @@ def main():
         # Step A: Retrieve Context
         context_chunks = retriever.search(query, k=2)
         
-        # Step B: Generate Answer with Gemini
+        # Step B: Generate Answer with Groq
         try:
             answer = llm.generate_answer(query, context_chunks)
             print(f"\nAI Digital Twin: {answer}")
